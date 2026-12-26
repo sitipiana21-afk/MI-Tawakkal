@@ -1,0 +1,623 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Thoharoh (Bersuci) - MI Tawakkal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (ramah anak) & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tone.js untuk efek suara & melodi sederhana tanpa URL eksternal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-fun {
+      font-family: 'Fredoka', sans-serif;
+    }
+    /* Animasi lembut untuk umpan balik */
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.3s ease-out forwards;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-teal-50 to-sky-50 min-h-screen text-slate-800 flex flex-col">
+
+  <!-- Header Navigasi (Tampil saat sudah masuk ke halaman belajar) -->
+  <header id="main-header" class="hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-emerald-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <button onclick="navigateTo('home')" class="flex items-center gap-2 text-emerald-700 hover:text-emerald-900 font-fun font-bold text-lg">
+        <span class="bg-emerald-100 p-1.5 rounded-xl">💧</span>
+        <span>Thoharoh Kelas 2</span>
+      </button>
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium">
+        <button onclick="navigateTo('materi')" data-nav="materi" class="nav-btn px-3 py-1.5 rounded-full transition bg-emerald-50 text-emerald-800 hover:bg-emerald-100">Materi</button>
+        <button onclick="navigateTo('lab-air')" data-nav="lab-air" class="nav-btn px-3 py-1.5 rounded-full transition bg-emerald-50 text-emerald-800 hover:bg-emerald-100">Lab Air Suci</button>
+        <button onclick="navigateTo('eksplorasi')" data-nav="eksplorasi" class="nav-btn px-3 py-1.5 rounded-full transition bg-emerald-50 text-emerald-800 hover:bg-emerald-100">Misi Istinjak</button>
+        <button onclick="navigateTo('lagu-refleksi')" data-nav="lagu-refleksi" class="nav-btn px-3 py-1.5 rounded-full transition bg-emerald-50 text-emerald-800 hover:bg-emerald-100">Lagu & Refleksi</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- 1. HALAMAN AWAL (HOME) -->
+    <section id="view-home" class="animate-pop">
+      <div class="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden">
+        <!-- Banner Atas -->
+        <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 text-white p-6 sm:p-10 text-center relative overflow-hidden">
+          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4">
+            <span>🌙 Mata Pelajaran: Fiqih</span>
+            <span>•</span>
+            <span>Fase A / Kelas II (Dua)</span>
+          </div>
+          <h1 class="font-fun text-3xl sm:text-5xl font-bold tracking-tight mb-3 animate-float">
+            Petualangan Thoharoh (Bersuci)
+          </h1>
+          <p class="text-emerald-50 text-sm sm:text-lg max-w-2xl mx-auto">
+            Belajar bersuci, mengenal air suci, dan memilih benda untuk istinjak sebagai wujud <strong>Cinta Allah & Rasul, Cinta Diri, dan Sesama</strong>.
+          </p>
+        </div>
+
+        <!-- Identitas Sekolah & Guru (WAJIB TAMPIL) -->
+        <div class="p-6 sm:p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-4 text-center">
+              <p class="text-xs uppercase tracking-wider text-emerald-700 font-semibold">Satuan Pendidikan</p>
+              <p class="font-fun font-bold text-slate-800 text-lg mt-1">MI Tawakkal</p>
+            </div>
+            <div class="bg-sky-50/80 border border-sky-100 rounded-2xl p-4 text-center">
+              <p class="text-xs uppercase tracking-wider text-sky-700 font-semibold">Guru Penyusun</p>
+              <p class="font-fun font-bold text-slate-800 text-lg mt-1">Maimunah, S. Ag</p>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-100 rounded-2xl p-4 text-center">
+              <p class="text-xs uppercase tracking-wider text-amber-700 font-semibold">Kelas / Fase</p>
+              <p class="font-fun font-bold text-slate-800 text-lg mt-1">Kelas II / Fase A</p>
+            </div>
+            <div class="bg-teal-50/80 border border-teal-100 rounded-2xl p-4 text-center">
+              <p class="text-xs uppercase tracking-wider text-teal-700 font-semibold">Tahun Pelajaran</p>
+              <p class="font-fun font-bold text-slate-800 text-lg mt-1">2025 / 2026</p>
+            </div>
+          </div>
+
+          <!-- Petunjuk Singkat -->
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-8">
+            <h2 class="font-fun font-bold text-lg text-slate-800 mb-2 flex items-center gap-2">
+              <span>🧭</span> Petunjuk Bermain & Belajar
+            </h2>
+            <ul class="text-sm sm:text-base text-slate-600 space-y-1.5 list-disc list-inside">
+              <li>Klik tombol <strong>Mulai Petualangan</strong> untuk mengenal arti <em>Thoharoh</em>.</li>
+              <li>Ubah kondisi air di <strong>Lab Air Suci</strong> dan amati apakah air masih boleh dipakai bersuci.</li>
+              <li>Pilih dan uji benda di sekitar rumah pada <strong>Misi Istinjak</strong> untuk tahu mana yang boleh dan tidak boleh digunakan.</li>
+              <li>Nyanyikan <strong>Lagu Thoharoh</strong> dan selesaikan refleksi di akhir petualangan!</li>
+            </ul>
+          </div>
+
+          <!-- Tombol Mulai -->
+          <div class="text-center">
+            <button onclick="startLearning()" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-fun font-bold text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 active:scale-95">
+              🚀 Mulai Petualangan Belajar
+            </button>
+            <p class="text-xs text-slate-400 mt-3">Aplikasi ini tidak meminta data pribadi murid. Selamat belajar!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN MATERI & PEMANTIK -->
+    <section id="view-materi" class="hidden animate-pop space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-emerald-100">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="font-fun text-2xl sm:text-3xl font-bold text-emerald-800">1. Mengenal Thoharoh (Bersuci)</h2>
+          <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">Tujuan Pembelajaran</span>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+          Peserta didik dapat mempraktikkan tata cara <strong>berwudhu</strong> atau <strong>istinjak</strong> dengan baik dan benar sehingga selalu menjaga kesucian perkataan, pikiran, dan perbuatan sebagai syarat menjalankan ibadah shalat.
+        </p>
+
+        <!-- Pertanyaan Pemantik -->
+        <div class="bg-amber-50 border-l-4 border-amber-400 rounded-r-2xl p-4 sm:p-5 mb-6">
+          <h3 class="font-fun font-bold text-amber-800 text-lg mb-1">🤔 Pertanyaan Pemantik</h3>
+          <p class="text-amber-900 text-sm sm:text-base">
+            "Setiap hari kita mandi, mencuci tangan, dan berwudhu. Menurutmu, mengapa setiap orang harus menerapkan kebersihan pada dirinya? Apa manfaatnya bagi ibadah dan kesehatan kita?"
+          </p>
+        </div>
+
+        <!-- Kartu Konsep Ringkas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="bg-sky-50 border border-sky-100 rounded-2xl p-5">
+            <div class="text-3xl mb-2">✨</div>
+            <h4 class="font-fun font-bold text-sky-900 text-lg mb-1">Apa itu Thoharoh?</h4>
+            <p class="text-slate-600 text-sm">
+              <strong>Thoharoh</strong> artinya bersuci. Bersuci adalah perintah Allah Swt dan bagian dari iman (<em>An-Nadhafatu minal Iman</em>).
+            </p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-5">
+            <div class="text-3xl mb-2">💧</div>
+            <h4 class="font-fun font-bold text-emerald-900 text-lg mb-1">Syarat Shalat</h4>
+            <p class="text-slate-600 text-sm">
+              Sebelum shalat, kita harus suci dari hadas dan najis dengan cara <strong>berwudhu</strong> dan <strong>istinjak</strong>.
+            </p>
+          </div>
+          <div class="bg-rose-50 border border-rose-100 rounded-2xl p-5">
+            <div class="text-3xl mb-2">❤️</div>
+            <h4 class="font-fun font-bold text-rose-900 text-lg mb-1">Nilai Panca Cinta</h4>
+            <p class="text-slate-600 text-sm">
+              Menjaga kebersihan adalah bentuk <strong>Cinta Allah & Rasul</strong>, serta menyayangi diri sendiri, lingkungan, dan sesama.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="navigateTo('lab-air')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-fun font-bold px-6 py-3 rounded-2xl shadow transition">
+            Lanjut ke Lab Air Suci ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN SIMULASI INTERAKTIF: LAB AIR SUCI -->
+    <section id="view-lab-air" class="hidden animate-pop space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-sky-100">
+        <div class="mb-6">
+          <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full">Simulasi Interaktif Sebab-Akibat</span>
+          <h2 class="font-fun text-2xl sm:text-3xl font-bold text-sky-900 mt-2">2. Lab Air Suci untuk Bersuci</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Coba geser kontrol di bawah ini untuk melihat bagaimana perubahan <strong>warna, bau, dan rasa</strong> air memengaruhi hukum air tersebut untuk berwudhu atau istinjak!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+          <!-- Visualisasi Gelas Air -->
+          <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 flex flex-col items-center justify-center">
+            <div class="relative w-44 h-52 border-4 border-slate-300 border-t-0 rounded-b-3xl overflow-hidden bg-white shadow-inner">
+              <!-- Cairan Air -->
+              <div id="water-visual" class="absolute bottom-0 left-0 right-0 h-4/5 transition-all duration-300 flex items-center justify-center" style="background-color: #38bdf8;">
+                <span id="water-emoji" class="text-4xl transition-all duration-300">💧</span>
+              </div>
+              <!-- Garis air -->
+              <div class="absolute bottom-[80%] left-0 right-0 h-1 bg-white/50"></div>
+            </div>
+            <!-- Status Hukum Air -->
+            <div id="water-status-box" class="mt-5 w-full rounded-2xl p-4 text-center border-2 transition-all duration-300 bg-emerald-50 border-emerald-300">
+              <p id="water-status-title" class="font-fun font-bold text-xl text-emerald-800">✅ Air Suci & Menyucikan</p>
+              <p id="water-status-desc" class="text-sm text-emerald-700 mt-1">Boleh digunakan untuk berwudhu dan istinjak!</p>
+            </div>
+            <p class="text-xs text-slate-400 mt-3 text-center">
+              *Catatan: Simulasi ini adalah model pembelajaran sederhana tentang perubahan sifat air.
+            </p>
+          </div>
+
+          <!-- Kontrol Interaktif -->
+          <div class="space-y-5">
+            <!-- Pilihan Skenario Cepat -->
+            <div>
+              <p class="text-sm font-bold text-slate-700 mb-2">Coba Skenario Cepat:</p>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="setWaterPreset('bersih')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 hover:bg-sky-200 transition">💧 Air Bersih</button>
+                <button onclick="setWaterPreset('teh')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 transition">🍵 Air Teh/Kopi</button>
+                <button onclick="setWaterPreset('sabun')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-100 text-purple-800 hover:bg-purple-200 transition">🫧 Air Sabun</button>
+                <button onclick="setWaterPreset('kotor')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 hover:bg-rose-200 transition">🤢 Air Kotor/Najis</button>
+              </div>
+            </div>
+
+            <!-- Slider 1: Kejernihan/Warna -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div class="flex justify-between text-sm font-semibold mb-1">
+                <label for="slider-color">Perubahan Warna (Teh/Sirup/Lumpur)</label>
+                <span id="val-color" class="text-sky-700">0%</span>
+              </div>
+              <input id="slider-color" type="range" min="0" max="100" value="0" oninput="updateWaterLab()" class="w-full accent-sky-500 cursor-pointer" />
+              <div class="flex justify-between text-xs text-slate-400 mt-1">
+                <span>Jernih</span>
+                <span>Keruh/Berwarna</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: Bau -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <div class="flex justify-between text-sm font-semibold mb-1">
+                <label for="slider-smell">Perubahan Bau (Wangi Sabun / Bau Busuk)</label>
+                <span id="val-smell" class="text-sky-700">0%</span>
+              </div>
+              <input id="slider-smell" type="range" min="0" max="100" value="0" oninput="updateWaterLab()" class="w-full accent-amber-500 cursor-pointer" />
+              <div class="flex justify-between text-xs text-slate-400 mt-1">
+                <span>Tidak Berbau</span>
+                <span>Berbau Menyengat</span>
+              </div>
+            </div>
+
+            <!-- Toggle Najis -->
+            <label class="flex items-center justify-between bg-rose-50/70 p-4 rounded-2xl border border-rose-200 cursor-pointer">
+              <div>
+                <p class="font-bold text-rose-900 text-sm">Apakah terkena Najis?</p>
+                <p class="text-xs text-rose-700">Contoh: air kencing, kotoran hewan, dll.</p>
+              </div>
+              <input id="check-najis" type="checkbox" onchange="updateWaterLab()" class="w-6 h-6 accent-rose-600 cursor-pointer" />
+            </label>
+          </div>
+        </div>
+
+        <div class="flex justify-between mt-8">
+          <button onclick="navigateTo('materi')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-fun font-bold px-5 py-3 rounded-2xl transition">
+            ⬅️ Kembali
+          </button>
+          <button onclick="navigateTo('eksplorasi')" class="bg-sky-600 hover:bg-sky-700 text-white font-fun font-bold px-6 py-3 rounded-2xl shadow transition">
+            Lanjut ke Misi Istinjak ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN EKSPLORASI INTERAKTIF: MISI ISTINJAK -->
+    <section id="view-eksplorasi" class="hidden animate-pop space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-emerald-100">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">Proyek Eksplorasi Pertemuan 2 & 3</span>
+            <h2 class="font-fun text-2xl sm:text-3xl font-bold text-emerald-900 mt-2">3. Misi Memilah Alat Istinjak</h2>
+          </div>
+          <div class="bg-amber-100 border border-amber-300 px-4 py-2 rounded-2xl text-center">
+            <p class="text-xs font-bold text-amber-800 uppercase">Skor Kamu</p>
+            <p id="score-display" class="font-fun font-bold text-2xl text-amber-900">0 / 8</p>
+          </div>
+        </div>
+
+        <p class="text-slate-600 text-sm sm:text-base mb-5">
+          Klik setiap benda di bawah ini, lalu tentukan apakah benda tersebut <strong>BOLEH</strong> atau <strong>TIDAK BOLEH</strong> digunakan untuk <strong>istinjak</strong> (bersuci setelah buang air)!
+        </p>
+
+        <!-- Umpan Balik Aktif -->
+        <div id="istinjak-feedback" class="hidden mb-6 p-4 rounded-2xl border-2 text-sm sm:text-base font-medium animate-pop"></div>
+
+        <!-- Grid Benda -->
+        <div id="items-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+
+        <div class="flex flex-wrap justify-between gap-3 items-center mt-6">
+          <button onclick="resetIstinjakGame()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-fun font-bold px-4 py-2.5 rounded-xl text-sm transition">
+            🔄 Ulangi Misi
+          </button>
+          <button onclick="navigateTo('lagu-refleksi')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-fun font-bold px-6 py-3 rounded-2xl shadow transition">
+            Lanjut ke Lagu & Refleksi ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN LAGU THOHAROH & REFLEKSI -->
+    <section id="view-lagu-refleksi" class="hidden animate-pop space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-teal-100">
+        <h2 class="font-fun text-2xl sm:text-3xl font-bold text-teal-900 mb-2">4. Lagu Thoharoh & Refleksi Diri</h2>
+        <p class="text-slate-600 text-sm sm:text-base mb-6">
+          Anak kelas 2 MI Tawakkal hebat dan mudah menghafal dengan lagu! Yuk bernyanyi bersama sambil mengingat pesan kebersihan.
+        </p>
+
+        <!-- Kotak Lagu -->
+        <div class="bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-200 rounded-3xl p-6 mb-8 text-center">
+          <h3 class="font-fun font-bold text-xl text-teal-800 mb-3">🎵 Lagu: Ayo Bersuci (Thoharoh)</h3>
+          <p class="text-xs text-teal-600 mb-4">(Nada bebas / ceria bersama Bu Guru Maimunah)</p>
+          <div class="text-slate-700 font-medium space-y-1.5 text-sm sm:text-base leading-relaxed">
+            <p>Mari kawan kita selalu bersuci,</p>
+            <p>Agar badan bersih disayang Ilahi.</p>
+            <p>Sebelum shalat kita berwudhu dulu,</p>
+            <p>Habis buang air istinjak tak lupa.</p>
+            <p class="font-bold text-emerald-700 pt-2">An-Nadhafatu minal Iman,</p>
+            <p class="font-bold text-emerald-700">Kebersihan itu sebagian dari iman!</p>
+          </div>
+          <button onclick="playSongMelody()" class="mt-5 bg-teal-600 hover:bg-teal-700 text-white font-fun font-bold px-6 py-2.5 rounded-full shadow transition inline-flex items-center gap-2">
+            <span>🔊</span> Putar Nada Ceria
+          </button>
+        </div>
+
+        <!-- Refleksi & Ceklis Kebiasaan -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-3xl p-6">
+          <h3 class="font-fun font-bold text-xl text-amber-900 mb-2">🌟 Refleksi & Pembiasaan di Rumah</h3>
+          <p class="text-sm text-amber-800 mb-4">Centang kebiasaan baik yang sudah kamu lakukan hari ini:</p>
+          <div class="space-y-3 text-sm sm:text-base">
+            <label class="flex items-center gap-3 bg-white p-3 rounded-xl border border-amber-100 cursor-pointer">
+              <input type="checkbox" class="refleksi-check w-5 h-5 accent-emerald-600" onchange="checkRefleksi()" />
+              <span>Aku mencuci tangan dan menjaga kebersihan diri setiap hari.</span>
+            </label>
+            <label class="flex items-center gap-3 bg-white p-3 rounded-xl border border-amber-100 cursor-pointer">
+              <input type="checkbox" class="refleksi-check w-5 h-5 accent-emerald-600" onchange="checkRefleksi()" />
+              <span>Aku menggunakan air bersih untuk berwudhu dan istinjak.</span>
+            </label>
+            <label class="flex items-center gap-3 bg-white p-3 rounded-xl border border-amber-100 cursor-pointer">
+              <input type="checkbox" class="refleksi-check w-5 h-5 accent-emerald-600" onchange="checkRefleksi()" />
+              <span>Aku tahu kebersihan adalah wujud cinta kepada Allah, diri sendiri, dan sesama.</span>
+            </label>
+          </div>
+
+          <div id="refleksi-reward" class="hidden mt-5 bg-emerald-100 border-2 border-emerald-400 text-emerald-900 p-4 rounded-2xl text-center animate-pop">
+            <p class="font-fun font-bold text-xl">🏆 MasyaAllah, Hebat Sekali!</p>
+            <p class="text-sm mt-1">Kamu sudah menyelesaikan Petualangan Thoharoh Kelas 2 MI Tawakkal. Tetap semangat menjaga kebersihan ya!</p>
+          </div>
+        </div>
+
+        <div class="flex justify-start mt-6">
+          <button onclick="navigateTo('home')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-fun font-bold px-5 py-3 rounded-2xl transition">
+            🏠 Kembali ke Halaman Awal
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-4 text-xs text-slate-500 border-t border-emerald-100/60 bg-white/50">
+    Modul Ajar Interaktif Fiqih • <strong>MI Tawakkal</strong> • Disusun oleh <strong>Maimunah, S. Ag</strong> (2025/2026)
+  </footer>
+
+  <!-- Modal Pilihan Benda Istinjak (Tanpa alert/confirm) -->
+  <div id="choice-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center animate-pop">
+      <div id="modal-emoji" class="text-6xl mb-3">💧</div>
+      <h3 id="modal-name" class="font-fun font-bold text-2xl text-slate-800 mb-1">Nama Benda</h3>
+      <p class="text-slate-600 text-sm mb-6">Apakah benda ini boleh digunakan untuk <strong>istinjak</strong>?</p>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <button onclick="answerItem(true)" class="bg-emerald-500 hover:bg-emerald-600 text-white font-fun font-bold py-3 rounded-2xl shadow transition">
+          ✅ BOLEH
+        </button>
+        <button onclick="answerItem(false)" class="bg-rose-500 hover:bg-rose-600 text-white font-fun font-bold py-3 rounded-2xl shadow transition">
+          ❌ TIDAK
+        </button>
+      </div>
+      <button onclick="closeModal()" class="text-xs text-slate-400 hover:text-slate-600">Batal</button>
+    </div>
+  </div>
+
+  <script>
+    // Navigasi Antar Halaman
+    function navigateTo(viewId) {
+      const views = ['home', 'materi', 'lab-air', 'eksplorasi', 'lagu-refleksi'];
+      views.forEach(id => {
+        const el = document.getElementById('view-' + id);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.remove('hidden');
+
+      const header = document.getElementById('main-header');
+      if (viewId === 'home') {
+        header.classList.add('hidden');
+      } else {
+        header.classList.remove('hidden');
+      }
+
+      // Highlight tombol navigasi aktif
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === viewId) {
+          btn.classList.remove('bg-emerald-50', 'text-emerald-800');
+          btn.classList.add('bg-emerald-600', 'text-white');
+        } else {
+          btn.classList.add('bg-emerald-50', 'text-emerald-800');
+          btn.classList.remove('bg-emerald-600', 'text-white');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startLearning() {
+      playSimpleTone('C5');
+      navigateTo('materi');
+    }
+
+    // Efek Suara Sederhana dengan Tone.js
+    function playSimpleTone(note) {
+      try {
+        if (typeof Tone !== 'undefined') {
+          const synth = new Tone.Synth().toDestination();
+          synth.triggerAttackRelease(note, '8n');
+        }
+      } catch (e) {
+        // Abaikan jika audio diblokir browser
+      }
+    }
+
+    function playSongMelody() {
+      try {
+        if (typeof Tone !== 'undefined') {
+          const synth = new Tone.Synth().toDestination();
+          const now = Tone.now();
+          const notes = ['C4', 'D4', 'E4', 'C4', 'E4', 'F4', 'G4'];
+          notes.forEach((n, i) => {
+            synth.triggerAttackRelease(n, '8n', now + i * 0.35);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // ==========================
+    // SIMULASI LAB AIR SUCI
+    // ==========================
+    function setWaterPreset(type) {
+      const colorSlider = document.getElementById('slider-color');
+      const smellSlider = document.getElementById('slider-smell');
+      const najisCheck = document.getElementById('check-najis');
+
+      if (type === 'bersih') {
+        colorSlider.value = 0; smellSlider.value = 0; najisCheck.checked = false;
+      } else if (type === 'teh') {
+        colorSlider.value = 80; smellSlider.value = 40; najisCheck.checked = false;
+      } else if (type === 'sabun') {
+        colorSlider.value = 30; smellSlider.value = 85; najisCheck.checked = false;
+      } else if (type === 'kotor') {
+        colorSlider.value = 70; smellSlider.value = 90; najisCheck.checked = true;
+      }
+      updateWaterLab();
+    }
+
+    function updateWaterLab() {
+      const colorVal = parseInt(document.getElementById('slider-color').value, 10);
+      const smellVal = parseInt(document.getElementById('slider-smell').value, 10);
+      const hasNajis = document.getElementById('check-najis').checked;
+
+      document.getElementById('val-color').textContent = colorVal + '%';
+      document.getElementById('val-smell').textContent = smellVal + '%';
+
+      const visual = document.getElementById('water-visual');
+      const emoji = document.getElementById('water-emoji');
+      const box = document.getElementById('water-status-box');
+      const title = document.getElementById('water-status-title');
+      const desc = document.getElementById('water-status-desc');
+
+      if (hasNajis) {
+        visual.style.backgroundColor = '#854d0e';
+        emoji.textContent = '🤢';
+        box.className = 'mt-5 w-full rounded-2xl p-4 text-center border-2 transition-all duration-300 bg-rose-50 border-rose-300';
+        title.textContent = '❌ Air Mutanajis (Terkena Najis)';
+        title.className = 'font-fun font-bold text-xl text-rose-800';
+        desc.textContent = 'TIDAK BOLEH digunakan untuk berwudhu atau istinjak karena sudah terkena najis.';
+        desc.className = 'text-sm text-rose-700 mt-1';
+      } else if (colorVal > 45 || smellVal > 45) {
+        visual.style.backgroundColor = colorVal > 45 ? '#b45309' : '#c084fc';
+        emoji.textContent = colorVal > 45 ? '🍵' : '🫧';
+        box.className = 'mt-5 w-full rounded-2xl p-4 text-center border-2 transition-all duration-300 bg-amber-50 border-amber-300';
+        title.textContent = '⚠️ Air Suci Tapi Tidak Menyucikan';
+        title.className = 'font-fun font-bold text-xl text-amber-800';
+        desc.textContent = 'Benda ini suci (seperti air teh/sabun), tetapi sudah berubah warna/baunya sehingga tidak sah untuk berwudhu.';
+        desc.className = 'text-sm text-amber-700 mt-1';
+      } else {
+        visual.style.backgroundColor = '#38bdf8';
+        emoji.textContent = '💧';
+        box.className = 'mt-5 w-full rounded-2xl p-4 text-center border-2 transition-all duration-300 bg-emerald-50 border-emerald-300';
+        title.textContent = '✅ Air Suci & Menyucikan (Mutlak)';
+        title.className = 'font-fun font-bold text-xl text-emerald-800';
+        desc.textContent = 'Air jernih, tidak berbau, dan tidak terkena najis. Sangat baik untuk berwudhu dan istinjak!';
+        desc.className = 'text-sm text-emerald-700 mt-1';
+      }
+    }
+
+    // ==========================
+    // MISI ISTINJAK (8 BENDA)
+    // ==========================
+    const istinjakItems = [
+      { id: 1, name: 'Air Bersih', emoji: '💧', allowed: true, reason: 'Air suci dan menyucikan adalah alat utama yang paling baik untuk istinjak.' },
+      { id: 2, name: 'Batu Bersih', emoji: '🪨', allowed: true, reason: 'Batu yang bersih dan kesat boleh digunakan untuk istinjak jika tidak ada air.' },
+      { id: 3, name: 'Tisu Kering', emoji: '🧻', allowed: true, reason: 'Tisu bersih dan kering dapat digunakan untuk membersihkan najis saat tidak ada air.' },
+      { id: 4, name: 'Daun Kering', emoji: '🍂', allowed: true, reason: 'Daun kering yang kesat dan tidak berbahaya boleh digunakan untuk istinjak.' },
+      { id: 5, name: 'Roti / Makanan', emoji: '🍞', allowed: false, reason: 'Tidak boleh! Makanan adalah rezeki Allah yang tidak boleh dipakai untuk istinjak.' },
+      { id: 6, name: 'Tulang', emoji: '🦴', allowed: false, reason: 'Tidak boleh! Rasulullah melarang beristinjak menggunakan tulang.' },
+      { id: 7, name: 'Kertas Buku/Mushaf', emoji: '📖', allowed: false, reason: 'Tidak boleh! Kertas yang ada tulisan ilmu atau nama Allah wajib dihormati.' },
+      { id: 8, name: 'Pecahan Kaca', emoji: '🪞', allowed: false, reason: 'Tidak boleh! Benda tajam sangat berbahaya dan bisa melukai tubuh kita.' }
+    ];
+
+    let answeredMap = {};
+    let currentItemId = null;
+
+    function renderIstinjakGrid() {
+      const grid = document.getElementById('items-grid');
+      grid.innerHTML = '';
+      istinjakItems.forEach(item => {
+        const status = answeredMap[item.id];
+        let badge = '';
+        let borderClass = 'border-slate-200 hover:border-emerald-400 bg-slate-50';
+        if (status === 'correct') {
+          badge = '<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full mt-2">✅ Benar</span>';
+          borderClass = 'border-emerald-400 bg-emerald-50';
+        } else if (status === 'wrong') {
+          badge = '<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full mt-2">Coba Lagi</span>';
+          borderClass = 'border-rose-300 bg-rose-50';
+        }
+
+        const btn = document.createElement('button');
+        btn.className = `p-4 rounded-2xl border-2 transition flex flex-col items-center justify-center text-center shadow-sm hover:shadow ${borderClass}`;
+        btn.onclick = () => openModal(item.id);
+        btn.innerHTML = `
+          <span class="text-4xl mb-2">${item.emoji}</span>
+          <span class="font-fun font-bold text-sm sm:text-base text-slate-800">${item.name}</span>
+          ${badge}
+        `;
+        grid.appendChild(btn);
+      });
+
+      const correctCount = Object.values(answeredMap).filter(v => v === 'correct').length;
+      document.getElementById('score-display').textContent = `${correctCount} / ${istinjakItems.length}`;
+    }
+
+    function openModal(id) {
+      const item = istinjakItems.find(i => i.id === id);
+      if (!item) return;
+      currentItemId = id;
+      document.getElementById('modal-emoji').textContent = item.emoji;
+      document.getElementById('modal-name').textContent = item.name;
+      document.getElementById('choice-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('choice-modal').classList.add('hidden');
+      currentItemId = null;
+    }
+
+    function answerItem(userSaysAllowed) {
+      const item = istinjakItems.find(i => i.id === currentItemId);
+      if (!item) return;
+      closeModal();
+
+      const fb = document.getElementById('istinjak-feedback');
+      fb.classList.remove('hidden');
+
+      if (userSaysAllowed === item.allowed) {
+        answeredMap[item.id] = 'correct';
+        playSimpleTone('G5');
+        fb.className = 'mb-6 p-4 rounded-2xl border-2 text-sm sm:text-base font-medium animate-pop bg-emerald-50 border-emerald-300 text-emerald-900';
+        fb.innerHTML = `<strong>Hebat! Jawabanmu Benar (${item.name}):</strong> ${item.reason}`;
+      } else {
+        answeredMap[item.id] = 'wrong';
+        playSimpleTone('C3');
+        fb.className = 'mb-6 p-4 rounded-2xl border-2 text-sm sm:text-base font-medium animate-pop bg-rose-50 border-rose-300 text-rose-900';
+        fb.innerHTML = `<strong>Kurang Tepat (${item.name}):</strong> ${item.reason}`;
+      }
+      renderIstinjakGrid();
+    }
+
+    function resetIstinjakGame() {
+      answeredMap = {};
+      document.getElementById('istinjak-feedback').classList.add('hidden');
+      renderIstinjakGrid();
+    }
+
+    // ==========================
+    // CEKLIS REFLEKSI
+    // ==========================
+    function checkRefleksi() {
+      const checks = Array.from(document.querySelectorAll('.refleksi-check'));
+      const allChecked = checks.every(c => c.checked);
+      const reward = document.getElementById('refleksi-reward');
+      if (allChecked) {
+        reward.classList.remove('hidden');
+        playSimpleTone('C6');
+      } else {
+        reward.classList.add('hidden');
+      }
+    }
+
+    // Inisialisasi Awal
+    window.onload = function() {
+      renderIstinjakGrid();
+      updateWaterLab();
+    };
+  </script>
+</body>
+</html>
+```
